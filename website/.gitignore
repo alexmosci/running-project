@@ -1,0 +1,7 @@
+.node/
+.npm-cache/
+node_modules/
+dist/
+.check/
+.DS_Store
+.env*

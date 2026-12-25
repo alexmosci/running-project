@@ -1,0 +1,25 @@
+# Local environment, tools and secrets
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage*
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+*cookie*
+secrets/
+# Local data and derived artifacts
+raw_data/
+exports/
+metadata/
+logs/
+reports/nrcd.md
+*.log
+*.part
+*.sqlite*
+*.zip
+*.parquet

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Race Time Calculator</title>
+<script>
+try {
+ const mode = localStorage.getItem('appearance')
+ if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode
+} catch {}
+</script>
+<style>
+html { background:#f5f0e7 }
+html[data-theme=dark] { background:#191817 }
+@media(prefers-color-scheme:dark){html:not([data-theme]) {background:#191817}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="./src/main.tsx"></script>
+</body>
+</html>
