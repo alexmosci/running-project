@@ -4,7 +4,7 @@ This project studies how performances at different running distances relate to o
 
 ## Components
 
-- [Website](website/README.md) contains the Race Time Calculator, Distance Medley Relay calculator, Methodology and About. Open the site from the repository’s **Settings → Pages** link when deployed. The relay is at `#/dmr`.
+- [Website](website/README.md) contains the Race Time Calculator, DMR Optimizer, Methodology and About. Open the site from the repository’s **Settings → Pages** link when deployed. The relay is at `#/dmr`.
 - [Data](data/README.md) contains the Version 1.4 track processing pipeline and offline tests. Collection is paused. See [status](data/STATUS.md) for release and pilot coverage.
 - Mathematical research may be added separately after review. Neither calculator loads research records.
 
@@ -24,7 +24,7 @@ Open http://127.0.0.1:5173/ and stop with Control-C. See the [website instructio
 
 ## Reviewing and publishing changes
 
-Run `npm test` and `npm run build` in website. Build includes TypeScript checking. Check both calculators, direct page links and appearance modes locally. For data changes run `.venv/bin/python -m unittest discover -s tests` from data after local setup. Some checks require authorized local inputs.
+Run `npm test` and `npm run build` in website. Build includes TypeScript checking. Check both tools, direct page links and appearance modes locally. For data changes run `.venv/bin/python -m unittest discover -s tests` from data after local setup. Some checks require authorized local inputs.
 
 Review the diff and stage only intended files. Local edits and commits stay local until pushed. After approval, push main. [The Pages workflow](.github/workflows/deploy.yml) uses Node 24, installs locked dependencies, runs tests and the checked build, then deploys only website/dist. A manual run also requires main. Review the run under Actions. If a release needs reverting, use a reviewed revert commit and rerun checks before pushing.
 

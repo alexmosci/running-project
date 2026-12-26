@@ -1,6 +1,6 @@
 # Race Time Calculator
 
-A local React and TypeScript site with four static hash routes. Open the main calculator at #/, the Distance Medley Relay at #/dmr, Methodology at #/methodology or About at #/about. Inputs live in memory across navigation. Reset, loading an example or reloading replaces the relevant entries. Only a manual appearance preference is stored on the device.
+A local React and TypeScript site with four static hash routes. Open the main calculator at #/, the DMR Optimizer at #/dmr, Methodology at #/methodology or About at #/about. Inputs live in memory across navigation. Reset, loading an example or reloading replaces the relevant entries. Only a manual appearance preference is stored on the device.
 
 ## Local use
 
@@ -35,15 +35,15 @@ Build includes type checking. Preview serves dist at http://127.0.0.1:4173/ unti
 
 ## Shared prediction model
 
-Methodology describes the provisional status and limitations of both calculators. Review scientific disclosures before public release.
+Methodology describes the provisional status and limitations of both tools. Review scientific disclosures before public release.
 
-src/model.ts defines PredictionModel and selects activeModel for both calculators. Pass normalized performances in entry order and target metres. Every complete supported performance reaches predict. Missing required rows block calculation. The provisional implementation declares minimumPerformances = 2 and supportsAdditional = false. It uses only the first two races, sorted internally. Extra entries remain in state and do not influence the estimates, classifications, table distances or relay assignment.
+src/model.ts defines PredictionModel and selects activeModel for both tools. Pass normalized performances in entry order and target metres. Every complete supported performance reaches predict. Missing required rows block calculation. The provisional implementation declares minimumPerformances = 2 and supportsAdditional = false. It uses only the first two races, sorted internally. Extra entries remain in state and do not influence the estimates, classifications, table distances or relay assignment.
 
 For times in seconds and distances in metres, k = ln(T₂/T₁) / ln(D₂/D₁) and T(D) = T₁ × (D/D₁)^k. The two anchors are exact. The longer race must take longer. The prototype permits 1 m to 1000 km and 0.01 s to 24 hours. Unusual speed, close distances, faster long-race pace and distant extrapolation may trigger cautions. These are engineering checks. The dataset's 1.5 ratio does not apply. Predictions have no validated accuracy or uncertainty estimates.
 
 To replace the model, implement supports and predict, set minimumPerformances and supportsAdditional, and change activeModel. Return a time and warnings or a readable error. The optional interval field is reserved for future validated estimates. Update model-specific copy, display bounds and reference tests alongside any research change.
 
-## Distance medley relay
+## DMR Optimizer
 
 src/dmr.ts predicts each runner at 1200, 400, 800 and 1600 m. All 16 cells must be usable. A warning may concern a candidate leg outside the chosen lineup. The optimizer sums all 24 bijections without intermediate rounding. Exact ties keep the first lexicographic runner order. Total and splits are displayed separately to hundredths, so rounded splits may differ slightly from the displayed sum. The 24-hour clock bound also applies to the total. The estimate ignores exchanges, rolling starts, tactics and personal preferences.
 

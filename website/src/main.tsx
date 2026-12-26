@@ -4,7 +4,7 @@ import Calculator, {Relay} from './Calculator'
 import './style.css'
 
 const name = document.title
-const links = {'#/':'Calculator','#/dmr':'DMR Calculator','#/methodology':'Methodology','#/about':'About'}
+const links = {'#/':'Calculator','#/dmr':'DMR Optimizer','#/methodology':'Methodology','#/about':'About'}
 const route = () => Object.hasOwn(links, location.hash)?location.hash as keyof typeof links:'#/'
 
 function Theme(){

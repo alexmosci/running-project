@@ -155,7 +155,7 @@ export function Relay(){
   const name=(i:number)=>names[i].trim()||runnerName(i)
   return <main className="relay">
     <div className="section-title">
-      <h1>Distance medley relay</h1>
+      <h1>DMR Optimizer</h1>
       <Controls example={example} load={sample=>{
         setExample(sample)
         setTeam(teamRows(sample))

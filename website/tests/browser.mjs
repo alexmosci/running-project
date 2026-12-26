@@ -83,6 +83,9 @@ export async function checkCalculator(){
   await click('.inputs .remove')
   check(time()==='4:25.8' && q('.inputs .race:has(.remove) .time input').value==='51.00','optional main')
   await click('nav a[href="#/dmr"]')
+  check(location.hash==='#/dmr' && q('nav [aria-current]').textContent==='DMR Optimizer'
+    && q('.relay h1').textContent==='DMR Optimizer'
+    && document.title.startsWith('DMR Optimizer · '),'DMR route and labels')
   await click('.relay .actions button')
   const relay=()=>q('.relay .readout').textContent
   const initial=relay()
